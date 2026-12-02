@@ -120,6 +120,17 @@ export const ProjectDetailsPage: React.FC<{
             <ArrowTopRightOnSquareIcon className="w-4 h-4 ml-2 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
           </a>
         )}
+        {project.repoLink && (
+          <a
+            href={project.repoLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center px-6 py-3 bg-accent-green text-white rounded-lg hover:bg-accent-green/80 transition-colors group"
+          >
+            View on GitHub
+            <ArrowTopRightOnSquareIcon className="w-4 h-4 ml-2" />
+          </a>
+        )}
       </div>
 
       {/* Project Images */}
@@ -128,11 +139,12 @@ export const ProjectDetailsPage: React.FC<{
           <h2 className="text-2xl font-bold text-center">Project Screenshots</h2>
           <div className="grid gap-6">
             {project.images.map((image: string, index: number) => (
-              <div key={index} className="rounded-lg overflow-hidden shadow-lg">
+              <div key={index} className="mx-auto max-w-full rounded-lg overflow-hidden shadow-lg">
                 <img
                   src={image}
                   alt={`${project.name} screenshot ${index + 1}`}
-                  className="w-full h-auto"
+                  loading="lazy"
+                  className="block w-auto h-auto max-w-full max-h-[75vh] object-contain"
                 />
               </div>
             ))}

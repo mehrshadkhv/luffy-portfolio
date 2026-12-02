@@ -11,7 +11,7 @@ interface ProjectCardProps {
 }
 
 export const ProjectCard: React.FC<ProjectCardProps> = ({ project, className, style, onProjectSelect }) => {
-  // const IconComponent = project.iconComponent; // No longer needed directly for the main visual if cardImageUrl or default is used
+  const ProjectIcon = project.iconComponent ?? CodeBracketSquareIcon;
 
   const handleCardClick = () => {
     onProjectSelect(project.id);
@@ -43,8 +43,8 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, className, st
                   className="w-14 h-14 rounded-full object-cover border-2 border-card dark:border-dark-card" // Added a subtle border
                 />
               ) : (
-                <div className={`w-14 h-14 flex items-center justify-center rounded-full ${project.iconBgColor || 'bg-button-secondary-bg dark:bg-dark-button-secondary-bg'}`}>
-                  <CodeBracketSquareIcon className="w-7 h-7 text-text-primary dark:text-dark-text-primary" />
+                <div className={`w-14 h-14 shrink-0 flex items-center justify-center rounded-full ${project.iconBgColor || 'bg-button-secondary-bg dark:bg-dark-button-secondary-bg'}`}>
+                  <ProjectIcon className="w-7 h-7 text-white" />
                 </div>
               )}
               <div>

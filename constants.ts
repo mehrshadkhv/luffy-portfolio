@@ -39,6 +39,7 @@ import homePortrait from "./assets/mehrshad-home.png";
 import portrait from "./assets/mehrshad-github.jpg";
 import avizIcon from "./assets/aviz-icon.png";
 import financialImage from "./assets/financial.png";
+import { githubProjects, githubSideProjects } from "./githubProjects";
 
 // TODO: Replace with your own Web3Forms Access Key
 // You can get one for free at https://web3forms.com/
@@ -156,6 +157,7 @@ export const PROJECTS: Project[] = [
         "Navigating the real estate market can be fragmented. Aviz unifies listings, providing users with a fast, cross-platform experience to find or advertise properties effortlessly.",
     },
   },
+  ...githubProjects,
 ];
 
 export const SIDE_PROJECTS: SideProject[] = [
@@ -183,6 +185,7 @@ export const SIDE_PROJECTS: SideProject[] = [
       "Automated financial dashboards for daily, monthly, and annual reports",
     ],
   },
+  ...githubSideProjects,
 ];
 
 export const SOCIAL_LINKS: SocialLink[] = [

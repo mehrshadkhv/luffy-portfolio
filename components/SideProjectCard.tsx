@@ -12,7 +12,7 @@ interface SideProjectCardProps {
 }
 
 export const SideProjectCard: React.FC<SideProjectCardProps> = ({ sideProject, className, style }) => {
-  // const IconComponent = sideProject.iconComponent; // No longer needed directly for the main visual
+  const ProjectIcon = sideProject.iconComponent ?? PuzzlePieceIcon;
   const navigate = useNavigate();
 
   const handleCardClick = () => {
@@ -36,8 +36,8 @@ export const SideProjectCard: React.FC<SideProjectCardProps> = ({ sideProject, c
               className="w-10 h-10 rounded-full object-cover border-2 border-card dark:border-dark-card" // Added a subtle border
             />
           ) : (
-            <div className={`w-10 h-10 flex items-center justify-center rounded-full ${sideProject.iconBgColor || 'bg-button-secondary-bg dark:bg-dark-button-secondary-bg'}`}>
-              <PuzzlePieceIcon className="w-5 h-5 text-text-primary dark:text-dark-text-primary" />
+            <div className={`w-10 h-10 shrink-0 flex items-center justify-center rounded-full ${sideProject.iconBgColor || 'bg-button-secondary-bg dark:bg-dark-button-secondary-bg'}`}>
+              <ProjectIcon className="w-5 h-5 text-white" />
             </div>
           )}
           <h3 className="text-md font-semibold text-text-primary dark:text-dark-text-primary">{sideProject.name}</h3>

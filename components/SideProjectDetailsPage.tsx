@@ -60,7 +60,9 @@ export const SideProjectDetailsPage: React.FC<{
               className={`p-3 rounded-full ${
                 sideProject.iconBgColor || "bg-gray-600"
               }`}
-            />
+            >
+              {sideProject.iconComponent && <sideProject.iconComponent className="w-8 h-8 text-white" />}
+            </div>
           )}
         </div>
 
@@ -162,11 +164,12 @@ export const SideProjectDetailsPage: React.FC<{
           <h2 className="text-2xl font-bold text-center">Screenshots</h2>
           <div className="grid gap-6">
             {sideProject.images.map((image, index) => (
-              <div key={index} className="rounded-lg overflow-hidden shadow-lg">
+              <div key={index} className="mx-auto max-w-full rounded-lg overflow-hidden shadow-lg">
                 <img
                   src={image}
                   alt={`${sideProject.name} screenshot ${index + 1}`}
-                  className="w-full h-auto"
+                  loading="lazy"
+                  className="block w-auto h-auto max-w-full max-h-[75vh] object-contain"
                 />
               </div>
             ))}
