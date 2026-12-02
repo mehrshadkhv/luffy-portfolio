@@ -35,14 +35,9 @@ import {
   FiActivity
 } from "react-icons/fi";
 
-// Import assets properly for Vite to process them
-// import vaLogoCircle from "./assets/";
-// import vickeyAppsProject from "./assets/";
-// import superbScorerLogo from "./assets/";
-// import superbScorer from "./assets/";
-// import oohoFav from "./assets/";
-// import oohoProject from "./assets/";
-// import oohoLogin from "./assets/";
+import portrait from "./assets/mehrshad-github.jpg";
+import avizIcon from "./assets/aviz-icon.png";
+import financialImage from "./assets/financial.png";
 
 // TODO: Replace with your own Web3Forms Access Key
 // You can get one for free at https://web3forms.com/
@@ -77,8 +72,7 @@ export const PERSONAL_INFO: PersonalInfo = {
   name: "Mehrshad Khodavirdizadeh",
   title: "Flutter Developer",
   bio: "Mobile Application Developer specializing in Flutter & Dart, focused on building scalable, high-performance cross-platform apps with clean architecture.",
-  imageUrl:
-    "https://media.licdn.com/dms/image/v2/D4D03AQFmGDHzrAuqiA/profile-displayphoto-scale_400_400/B4DZlzNBQFJUAg-/0/1758574418864?e=1790812800&v=beta&t=73iO8c36PvhOkraeg2jXzxPXlONobiM5eo42LQyGH5s", // Luffy's anime portrait
+  imageUrl: portrait,
   email: "mehrshadkho15@gmail.com",
   githubUsername: "mehrshadkhv",
   // Text rotating around the profile photo on the home page
@@ -97,7 +91,7 @@ export const PERSONAL_INFO: PersonalInfo = {
   aboutMeDetailed: [
     "With a strong background in Computer Engineering, my work focuses on architecting production-grade cross-platform applications from the ground up. I emphasize clean architecture, maintainability, and reliable state management using BLoC, ensuring apps remain robust and testable as they scale.\n\nMy experience spans the full mobile development lifecycle—from defining technical architectures and data modeling to integrating REST APIs, lightweight backends like PocketBase, and offline-first persistence with Hive. I care deeply about fluid performance, elegant user interactions, and writing clean, scalable Dart code.\n\nBeyond mobile development, I continuously explore modern computer networking, developer workflows, and system architectures to stay at the cutting edge of modern software engineering.",
   ],
-  aboutPageImageUrl: "https://avatars.githubusercontent.com/u/101244749?v=4", // Luffy's anime portrait
+  aboutPageImageUrl: portrait,
   projectsPageIntro:
     "A showcase of production-grade mobile applications and software projects, built with a focus on clean architecture, fluid performance, and intuitive user experiences.",
   sideProjectsPageIntro:
@@ -142,8 +136,8 @@ export const PROJECTS: Project[] = [
       "Hive",
       "Dio"
     ],
-    cardImageUrl: "assets/aviz-icon.webp",
-    logoImageUrl: "assets/aviz-icon.webp",
+    cardImageUrl: avizIcon,
+    logoImageUrl: avizIcon,
     client: "Software Project Course",
     company: "Personal Project",
     projectType: "Mobile Application",
@@ -174,7 +168,7 @@ export const SIDE_PROJECTS: SideProject[] = [
     linkText: "View Project",
     description:
       "A Flutter application for tracking daily income and expenses with detailed financial reporting.",
-    cardImageUrl: "assets/financial.webp", // مسیر یکی از اسکرین‌شات‌هایی که فرستادید را اینجا بگذارید
+    cardImageUrl: financialImage,
     year: "2025",
     projectType: "Mobile Application",
     tagline: "Track, manage, and analyze your personal transactions effortlessly.",

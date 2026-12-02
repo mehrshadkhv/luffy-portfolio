@@ -8,7 +8,7 @@ import { SkillBadge } from './SkillBadge';
 import { LaptopIcon } from './icons';
 import { AnimatedName } from './AnimatedName';
 
-export const AboutPage: React.FC<AboutPageProps> = ({ personalInfo, sideProjects, email, setCurrentPage, theme, skills }) => {
+export const AboutPage: React.FC<AboutPageProps> = ({ personalInfo, sideProjects, email, setCurrentPage, skills }) => {
   const [isGlitchBurstActive, setIsGlitchBurstActive] = useState(false);
 
   const triggerGlitchBurst = useCallback(() => {
@@ -128,10 +128,10 @@ export const AboutPage: React.FC<AboutPageProps> = ({ personalInfo, sideProjects
       </section>
 
       {personalInfo.githubUsername && (
-        <GitHubContributionsGraph username={personalInfo.githubUsername} theme={theme} />
+        <GitHubContributionsGraph username={personalInfo.githubUsername} />
       )}
       
-      <SideProjectsSection 
+      <SideProjectsSection
         sideProjects={sideProjects} 
         title="My Products" 
       /> 
