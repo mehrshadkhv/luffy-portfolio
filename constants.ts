@@ -35,6 +35,7 @@ import {
   FiActivity
 } from "react-icons/fi";
 
+import homePortrait from "./assets/mehrshad-home.png";
 import portrait from "./assets/mehrshad-github.jpg";
 import avizIcon from "./assets/aviz-icon.png";
 import financialImage from "./assets/financial.png";
@@ -72,7 +73,7 @@ export const PERSONAL_INFO: PersonalInfo = {
   name: "Mehrshad Khodavirdizadeh",
   title: "Flutter Developer",
   bio: "Mobile Application Developer specializing in Flutter & Dart, focused on building scalable, high-performance cross-platform apps with clean architecture.",
-  imageUrl: portrait,
+  imageUrl: homePortrait,
   email: "mehrshadkho15@gmail.com",
   githubUsername: "mehrshadkhv",
   // Text rotating around the profile photo on the home page
@@ -83,8 +84,8 @@ export const PERSONAL_INFO: PersonalInfo = {
   animatedNameEnglish: "Mehrshad",
   animatedNameJapanese: "مهرشاد",
   // Opening intro animation (full-screen splash before the site)
-  introLetter1: "Mehrshad",
-  introLetter2: "Khodavirdizadeh",
+  introLetter1: "M",
+  introLetter2: "K",
   introTagline: "Mehrshad Khodavirdizadeh",
   aboutMeIntro:
     "I am a Mobile Application Developer with a degree in Computer Engineering, dedicated to turning ideas into smooth, high-performance mobile experiences. I specialize in the Flutter & Dart ecosystem, bridging structured engineering with intuitive, responsive design.",
