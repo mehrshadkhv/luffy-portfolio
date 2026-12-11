@@ -1,8 +1,8 @@
 
 import React, { useState } from 'react';
 import { HireMePageProps } from '../types';
-import { CheckBadgeIcon, ArrowLeftIcon } from './icons'; // Import ArrowLeftIcon
-import { WEB3FORMS_ACCESS_KEY } from '../constants';
+import { CheckBadgeIcon, ArrowLeftIcon, EnvelopeIcon, DownloadIcon } from './icons';
+import { WEB3FORMS_ACCESS_KEY, CV_DOWNLOAD_URL, CV_FILE_NAME } from '../constants';
 
 interface FormErrors {
   name?: string;
@@ -15,6 +15,7 @@ export const HireMePage: React.FC<HireMePageProps> = ({ personalInfo, setCurrent
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
   const [errors, setErrors] = useState<FormErrors>({});
+  const [notice, setNotice] = useState('');
 
   const validateForm = () => {
     const newErrors: FormErrors = {};
@@ -55,6 +56,17 @@ export const HireMePage: React.FC<HireMePageProps> = ({ personalInfo, setCurrent
     //   return;
     // }
     
+    // No form backend configured: hand the message to the visitor's email app
+    // addressed to the public contact email, instead of failing silently.
+    if (!WEB3FORMS_ACCESS_KEY) {
+      const subject = encodeURIComponent(`New Project Inquiry from ${formData.name}`);
+      const body = encodeURIComponent(`Name: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`);
+      window.location.href = `mailto:${personalInfo.email}?subject=${subject}&body=${body}`;
+      setNotice(`Your email app should open with your message ready to send. If it does not, email me directly at ${personalInfo.email}.`);
+      setStatus('success');
+      return;
+    }
+
     setStatus('loading');
     setErrors({});
 
@@ -131,9 +143,28 @@ export const HireMePage: React.FC<HireMePageProps> = ({ personalInfo, setCurrent
           <h1 className="text-3xl sm:text-4xl font-bold text-text-primary dark:text-dark-text-primary mb-2">
             {personalInfo.hireMePageTitle}
           </h1>
-          <p className="text-md text-text-secondary dark:text-dark-text-secondary mb-8">
+          <p className="text-md text-text-secondary dark:text-dark-text-secondary mb-6">
             {personalInfo.hireMePageSubtitle}
           </p>
+          <div className="flex flex-wrap items-center gap-3 mb-8">
+            <a
+              href={`mailto:${personalInfo.email}`}
+              className="inline-flex items-center justify-center px-5 py-2.5 text-sm font-medium text-button-primary-text dark:text-dark-button-primary-text bg-button-primary-bg dark:bg-dark-button-primary-bg hover:bg-button-primary-hover dark:hover:bg-dark-button-primary-hover rounded-lg transition-colors focus:ring-4 focus:ring-gray-300 dark:focus:ring-gray-700"
+              aria-label={`Email ${personalInfo.email}`}
+            >
+              <EnvelopeIcon className="w-4 h-4 mr-2" />
+              {personalInfo.email}
+            </a>
+            <a
+              href={CV_DOWNLOAD_URL}
+              download={CV_FILE_NAME}
+              className="inline-flex items-center justify-center px-5 py-2.5 text-sm font-medium text-button-secondary-text dark:text-dark-button-secondary-text bg-button-secondary-bg dark:bg-dark-button-secondary-bg hover:bg-button-secondary-hover dark:hover:bg-dark-button-secondary-hover rounded-lg transition-colors focus:ring-4 focus:ring-gray-300 dark:focus:ring-gray-600"
+              aria-label="Download CV (PDF)"
+            >
+              <DownloadIcon className="w-4 h-4 mr-2" />
+              Download CV
+            </a>
+          </div>
 
           <form onSubmit={handleSubmit} className="space-y-6" noValidate>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
@@ -192,7 +223,7 @@ export const HireMePage: React.FC<HireMePageProps> = ({ personalInfo, setCurrent
                 {status === 'loading' ? 'Submitting...' : 'Submit'}
               </button>
             </div>
-            {status === 'success' && <p className="text-sm text-accent-green mt-4">Thank you! Your message has been sent successfully.</p>}
+            {status === 'success' && <p className="text-sm text-accent-green mt-4">{notice || 'Thank you! Your message has been sent successfully.'}</p>}
             {status === 'error' && errors.form && <p className="text-sm text-accent-red mt-4">{errors.form}</p>}
              {status === 'error' && !errors.form && (Object.keys(errors).length > 0 && errors.constructor === Object && Object.values(errors).some(err => err !== undefined && typeof err === 'string')) && <p className="text-sm text-accent-red mt-4">Please correct the errors above.</p>}
           </form>
