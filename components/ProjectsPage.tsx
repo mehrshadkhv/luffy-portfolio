@@ -29,8 +29,8 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ projects, sideProjec
 
       <SideProjectsSection 
         sideProjects={sideProjects} 
-        title="Explore My Products"
-        subtitle="Some of the digital products that I worked on as side projects, explore them now"
+        title="Explore My Side Projects"
+        subtitle="Side projects and experiments I built to explore new ideas"
       />
       
       <CallToAction email={email} setCurrentPage={setCurrentPage} />

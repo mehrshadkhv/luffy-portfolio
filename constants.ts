@@ -103,7 +103,7 @@ export const PERSONAL_INFO: PersonalInfo = {
   sideProjectsPageIntro:
     "A collection of open-source initiatives, experimental tools, and passion projects exploring new paradigms and architectures.",
   productsPageIntro:
-    "Complete applications and digital solutions engineered from concept to deployment, crafted for real-world impact and usability.",
+    "A collection of side projects and experiments I built with Flutter & Dart to explore ideas, APIs, local storage and custom UI.",
   hireMePageTitle: "Let's Build Something Together",
   hireMePageSubtitle:
     "Have an exciting project, a mobile app to engineer, or an engineering role to discuss? Drop a message below and let's talk.",
@@ -120,7 +120,7 @@ export const NAV_ITEMS_MAIN: NavItem[] = [
   },
   {
     id: "products",
-    name: "Products",
+    name: "Side Projects",
     href: "#products-page",
     icon: ShoppingBagIcon,
   }, // New Products Nav Item
@@ -151,7 +151,7 @@ export const PROJECTS: Project[] = [
     tagline: "Your ultimate platform for real estate transactions.",
     overview:
       "Aviz is a cross-platform mobile application designed to streamline real estate listings, buying, selling, and rentals. Built with Flutter, the app utilizes BLoC for predictable state management and Hive for efficient local storage. The platform is powered by a relational PocketBase backend hosted on Chabokan, ensuring fast, secure, and robust data handling for a seamless property browsing experience.",
-    liveLink: "https://github.com/mehrshadkhv/Aviz", // Update with exact repo link
+    repoLink: "https://github.com/mehrshadkhv/Aviz",
     images: [
       
     ],

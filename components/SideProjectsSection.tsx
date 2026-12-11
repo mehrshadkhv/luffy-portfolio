@@ -10,7 +10,7 @@ export const SideProjectsSection: React.FC<SideProjectsSectionProps> = ({
   title, 
   subtitle,
   onViewAllClick,
-  viewAllText = "View All Products" // Default text for the button
+  viewAllText = "View All Side Projects" // Default text for the button
 }) => {
   // Determine the title to display. If 'title' prop is undefined, use default.
   // If 'title' prop is an empty string, it means no title should be shown.

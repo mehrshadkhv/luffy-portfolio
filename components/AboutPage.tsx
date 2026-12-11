@@ -143,7 +143,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ personalInfo, sideProjects
       
       <SideProjectsSection
         sideProjects={sideProjects} 
-        title="My Products" 
+        title="My Side Projects" 
       /> 
       
       <CallToAction 

@@ -242,9 +242,9 @@ const AppContent: React.FC = () => {
               />
               <SideProjectsSection 
                 sideProjects={SIDE_PROJECTS} 
-                title="Explore My Products" 
+                title="Explore My Side Projects" 
                 onViewAllClick={() => handleSetPage('products')}
-                viewAllText="View All Products"
+                viewAllText="View All Side Projects"
               />
               <CallToAction email={PERSONAL_INFO.email} setCurrentPage={handleSetPage} />
             </>

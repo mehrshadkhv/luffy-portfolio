@@ -9,8 +9,8 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({ sideProjects, person
     <div className="space-y-16 md:space-y-24">
       <section id="my-products-section">
         <SectionTitle 
-          title="My Products" 
-          subtitle={personalInfo.productsPageIntro || "Explore a collection of my digital products and side projects."}
+          title="My Side Projects" 
+          subtitle={personalInfo.productsPageIntro || "Explore a collection of my side projects and experiments."}
         />
         {/* Re-using SideProjectsSection as it's designed to list SideProject items */}
         {/* Pass title="" to suppress SideProjectsSection's own title */}

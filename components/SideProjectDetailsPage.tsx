@@ -23,13 +23,13 @@ export const SideProjectDetailsPage: React.FC<{
       <div className="text-center py-10 animated-item anim-fadeInUp">
         <h1 className="text-2xl font-bold mb-4">Product Not Found</h1>
         <p className="text-text-secondary dark:text-dark-text-secondary mb-6">
-          The product you are looking for does not exist or has been moved.
+          The side project you are looking for does not exist or has been moved.
         </p>
         <button
           onClick={() => setCurrentPage("products")}
           className="px-4 py-2 bg-button-primary-bg text-button-primary-text rounded-lg hover:bg-button-primary-hover"
         >
-          View All Products
+          View All Side Projects
         </button>
       </div>
     );
@@ -43,7 +43,7 @@ export const SideProjectDetailsPage: React.FC<{
           className="inline-flex items-center text-sm font-medium text-text-secondary dark:text-dark-text-secondary hover:text-text-primary dark:hover:text-dark-text-primary transition-colors group"
         >
           <ArrowLeftIcon className="w-4 h-4 mr-2 group-hover:-translate-x-1 transition-transform" />
-          Back to Products
+          Back to Side Projects
         </button>
       </div>
 
