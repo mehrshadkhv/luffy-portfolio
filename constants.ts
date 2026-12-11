@@ -45,6 +45,10 @@ import { githubProjects, githubSideProjects } from "./githubProjects";
 // You can get one for free at https://web3forms.com/
 export const WEB3FORMS_ACCESS_KEY = ""; // TODO: Replace with your own Web3Forms Access Key
 
+/** Downloadable CV served from the public folder (stable URL, works on refresh/share) */
+export const CV_DOWNLOAD_URL = "/Mehrshad-Khodavirdizadeh-CV.pdf";
+export const CV_FILE_NAME = "Mehrshad-Khodavirdizadeh-CV.pdf";
+
 /** Template author credit in the footer (clickable) */
 export const DEVELOPER_CREDIT = {
   name: "Anand Krishna",

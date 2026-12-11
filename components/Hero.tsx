@@ -1,6 +1,7 @@
 import React from 'react';
 // import React, { useState, useCallback } from 'react';
-import { PlusIcon, /* DocumentDuplicateIcon, */ CheckBadgeIcon, InstagramIcon } from './icons';
+import { PlusIcon, /* DocumentDuplicateIcon, */ CheckBadgeIcon, InstagramIcon, DownloadIcon } from './icons';
+import { CV_DOWNLOAD_URL, CV_FILE_NAME } from '../constants';
 import { HeroProps } from '../types'; // Import HeroProps
 import { CircularText } from './CircularText'; // Import CircularText
 import { AnimatedKrishnaText } from './AnimatedKrishnaText';
@@ -72,6 +73,15 @@ export const Hero: React.FC<HeroProps> = ({
               <PlusIcon className="w-4 h-4 mr-2" />
               Hire Me
             </button>
+            <a
+              href={CV_DOWNLOAD_URL}
+              download={CV_FILE_NAME}
+              className="inline-flex items-center justify-center px-5 py-2.5 text-sm font-medium text-button-secondary-text dark:text-dark-button-secondary-text bg-button-secondary-bg dark:bg-dark-button-secondary-bg hover:bg-button-secondary-hover dark:hover:bg-dark-button-secondary-hover rounded-lg transition-colors focus:ring-4 focus:ring-gray-300 dark:focus:ring-gray-600"
+              aria-label="Download CV (PDF)"
+            >
+              <DownloadIcon className="w-4 h-4 mr-2" />
+              Download CV
+            </a>
             <a
               href={instagramUrl}
               target="_blank"

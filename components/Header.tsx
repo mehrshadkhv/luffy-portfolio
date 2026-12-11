@@ -1,7 +1,7 @@
 import React, { useRef, useEffect, useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
-import { NAV_ITEMS_MAIN } from '../constants';
-import { PlusIcon, SunIcon, MoonIcon } from './icons';
+import { NAV_ITEMS_MAIN, CV_DOWNLOAD_URL, CV_FILE_NAME } from '../constants';
+import { PlusIcon, SunIcon, MoonIcon, DownloadIcon } from './icons';
 import { NavItem as NavItemType } from '../types';
 
 interface NavItemProps {
@@ -138,6 +138,15 @@ export const Header: React.FC<{
             >
               {theme === 'light' ? <MoonIcon className="w-5 h-5" /> : <SunIcon className="w-5 h-5 transition-transform duration-300 ease-in-out group-hover:rotate-180" />}
             </button>
+            <a
+              href={CV_DOWNLOAD_URL}
+              download={CV_FILE_NAME}
+              aria-label="Download CV (PDF)"
+              className="flex items-center text-text-secondary dark:text-dark-text-secondary hover:text-text-primary dark:hover:text-dark-text-primary text-sm font-medium py-2 px-2 sm:px-3 rounded-lg transition-colors hover:bg-card-hover dark:hover:bg-dark-card-hover"
+            >
+              <DownloadIcon className="w-4 h-4 sm:mr-1.5" />
+              <span className="hidden sm:inline">CV</span>
+            </a>
             <button
               onClick={() => setCurrentPage('hire')}
               className="flex items-center bg-button-primary-bg dark:bg-dark-button-primary-bg text-button-primary-text dark:text-dark-button-primary-text hover:bg-button-primary-hover dark:hover:bg-dark-button-primary-hover text-sm font-medium py-2 px-3 rounded-lg transition-colors"
