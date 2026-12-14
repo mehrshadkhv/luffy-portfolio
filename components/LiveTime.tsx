@@ -7,13 +7,13 @@ export const LiveTime: React.FC = () => {
   useEffect(() => {
     const updateTime = () => {
       const now = new Date();
-      const istTime = new Date(now.toLocaleString('en-US', { timeZone: 'Asia/Kolkata' }));
+      const tehranTime = new Date(now.toLocaleString('en-US', { timeZone: 'Asia/Tehran' }));
       
-      const hours = istTime.getHours().toString().padStart(2, '0');
-      const minutes = istTime.getMinutes().toString().padStart(2, '0');
-      const seconds = istTime.getSeconds().toString().padStart(2, '0');
+      const hours = tehranTime.getHours().toString().padStart(2, '0');
+      const minutes = tehranTime.getMinutes().toString().padStart(2, '0');
+      const seconds = tehranTime.getSeconds().toString().padStart(2, '0');
       
-      setTime(`${hours}:${minutes}:${seconds} IST`);
+      setTime(`${hours}:${minutes}:${seconds} Tehran`);
     };
 
     updateTime();

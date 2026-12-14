@@ -5,8 +5,6 @@ import { CV_DOWNLOAD_URL, CV_FILE_NAME } from '../constants';
 import { HeroProps } from '../types'; // Import HeroProps
 import { CircularText } from './CircularText'; // Import CircularText
 import { AnimatedKrishnaText } from './AnimatedKrishnaText';
-import { VisitorStats } from './VisitorStats';
-import { useVisitorCount } from '../hooks/useVisitorCount';
 import { LiveTime } from './LiveTime';
 import { OnlineStatus } from './OnlineStatus';
 
@@ -23,7 +21,6 @@ export const Hero: React.FC<HeroProps> = ({
   setCurrentPage,
 }) => {
   // const [emailCopied, setEmailCopied] = useState(false);
-  const { visitorCount, loading, error } = useVisitorCount();
 
   // const copyEmail = useCallback(() => {
   //   navigator.clipboard.writeText(email).then(() => {
@@ -62,7 +59,6 @@ export const Hero: React.FC<HeroProps> = ({
             {bio}
           </p>
           <div className="animated-item anim-fadeInUp anim-delay-300 flex flex-wrap gap-4">
-            <VisitorStats count={visitorCount} loading={loading} error={error} />
             <LiveTime />
           </div>
           <div className="animated-item anim-fadeInUp anim-delay-400 flex flex-wrap gap-3 pt-4">

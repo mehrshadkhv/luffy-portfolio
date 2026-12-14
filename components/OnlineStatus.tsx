@@ -6,9 +6,9 @@ export const OnlineStatus: React.FC = () => {
   useEffect(() => {
     const checkOnlineStatus = () => {
       const now = new Date();
-      const istTime = new Date(now.toLocaleString('en-US', { timeZone: 'Asia/Kolkata' }));
+      const tehranTime = new Date(now.toLocaleString('en-US', { timeZone: 'Asia/Tehran' }));
       
-      const hour = istTime.getHours();
+      const hour = tehranTime.getHours();
       
       // Online from 6 AM to 11 PM (6:00 - 22:59)
       const online = hour >= 6 && hour < 23;
