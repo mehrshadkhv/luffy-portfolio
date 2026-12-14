@@ -41,9 +41,8 @@ import avizIcon from "./assets/aviz-icon.png";
 import financialImage from "./assets/financial.png";
 import { githubProjects, githubSideProjects } from "./githubProjects";
 
-// TODO: Replace with your own Web3Forms Access Key
-// You can get one for free at https://web3forms.com/
-export const WEB3FORMS_ACCESS_KEY = ""; // TODO: Replace with your own Web3Forms Access Key
+// Web3Forms access key (free plan): form submissions are emailed to the public contact email.
+export const WEB3FORMS_ACCESS_KEY = "97bb0e1b-889b-4fa0-9e31-341818959477"; // Public Web3Forms access key for mehrshadkho15@gmail.com (safe in client code)
 
 /** Downloadable CV served from the public folder (stable URL, works on refresh/share) */
 export const CV_DOWNLOAD_URL = "/Mehrshad-Khodavirdizadeh-CV.pdf";
